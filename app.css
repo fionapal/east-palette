@@ -1,0 +1,254 @@
+/* East Palette — Impeccable Advanced Design
+   Swatch-first. No cards. Museum-catalog restraint.
+   English primary, Chinese secondary. Warm paper tones. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: oklch(0.97 0.005 85);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+  color: oklch(0.20 0.004 85);
+  background: oklch(0.97 0.005 85);
+  min-height: 100dvh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: "Iowan Old Style", "Georgia", "Times New Roman", "PingFang SC", "Noto Serif CJK SC", serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+button {
+  font-family: inherit; font-size: inherit; border: none; background: none;
+  cursor: pointer; color: inherit; -webkit-appearance: none;
+}
+
+img { max-width: 100%; display: block; }
+
+.hidden { display: none !important; }
+
+.hidden-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* =========================================================================
+   App Shell
+   ========================================================================= */
+.app { display: flex; flex-direction: column; min-height: 100dvh; }
+
+.app-header { padding: 24px 20px 12px; text-align: center; flex-shrink: 0; }
+
+.app-title { font-size: 22px; letter-spacing: 0.04em; color: oklch(0.18 0.004 85); }
+
+.view-container { flex: 1; overflow-y: auto; padding: 0 16px 32px; -webkit-overflow-scrolling: touch; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* Tab Bar */
+.tab-bar {
+  display: flex; border-top: 1px solid oklch(0.88 0.004 85);
+  background: oklch(0.97 0.005 85); flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tab {
+  flex: 1; padding: 14px 8px; font-size: 12px; font-weight: 500; text-align: center;
+  color: oklch(0.48 0.003 85); letter-spacing: 0.04em;
+  min-height: 44px; display: flex; align-items: center; justify-content: center;
+  transition: color 0.15s ease-out;
+}
+.tab.active { color: oklch(0.20 0.004 85); }
+
+/* =========================================================================
+   Photo Match
+   ========================================================================= */
+.photo-prompt { padding: 48px 16px; text-align: center; }
+.btn-photo {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 40px 32px; width: 100%; background: oklch(0.94 0.004 85);
+  border-radius: 12px; transition: background 0.15s ease-out; min-height: 44px;
+}
+.btn-photo:active { background: oklch(0.88 0.004 85); }
+.btn-icon { font-size: 32px; font-weight: 300; color: oklch(0.48 0.003 85); line-height: 1; }
+.btn-label { font-size: 15px; color: oklch(0.20 0.004 85); }
+
+.photo-result { margin-top: 16px; }
+.photo-image-wrap { position: relative; border-radius: 8px; overflow: hidden; background: oklch(0.94 0.004 85); }
+.photo-image-wrap img { width: 100%; }
+.photo-pin {
+  position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 3px solid oklch(0.97 0.005 85); border-radius: 50%; z-index: 2;
+  box-shadow: 0 0 0 2px oklch(0.20 0.004 85), 0 2px 8px rgba(0,0,0,0.2);
+  cursor: grab; touch-action: none; transition: transform 0.1s ease-out;
+}
+.photo-pin:active { transform: scale(1.2); cursor: grabbing; }
+.photo-swatch { display: flex; align-items: center; gap: 12px; padding: 16px 4px; }
+.swatch-preview { width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; }
+.swatch-label { font-size: 13px; color: oklch(0.48 0.003 85); }
+.message { padding: 16px 4px; font-size: 14px; color: oklch(0.50 0.14 25); }
+
+.section-title { font-size: 15px; margin-bottom: 12px; color: oklch(0.20 0.004 85); }
+.candidates { margin-top: 20px; }
+.candidate-list { display: flex; flex-direction: column; gap: 8px; }
+
+.candidate-card {
+  display: flex; align-items: center; gap: 14px; padding: 12px;
+  background: oklch(0.94 0.004 85); border-radius: 8px; text-align: left; width: 100%;
+  min-height: 44px; transition: background 0.15s ease-out;
+}
+.candidate-card:active { background: oklch(0.88 0.004 85); }
+.candidate-swatch { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; }
+.candidate-info { display: flex; flex-direction: column; gap: 2px; }
+.candidate-name-en { font-family: "Iowan Old Style", "Georgia", serif; font-size: 15px; }
+.candidate-name-zh { font-size: 11px; font-weight: 300; color: oklch(0.60 0.003 85); }
+.candidate-dist { font-size: 12px; color: oklch(0.48 0.003 85); }
+
+/* =========================================================================
+   Browse
+   ========================================================================= */
+.family-tabs {
+  display: flex; gap: 6px; padding: 12px 0 16px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.family-tabs::-webkit-scrollbar { display: none; }
+.family-tab {
+  flex-shrink: 0; padding: 8px 18px; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.04em; border-radius: 20px; color: oklch(0.48 0.003 85);
+  background: oklch(0.94 0.004 85); min-height: 36px; display: flex; align-items: center;
+  transition: background 0.15s ease-out, color 0.15s ease-out;
+}
+.family-tab.active { background: oklch(0.20 0.004 85); color: oklch(0.97 0.005 85); }
+
+.color-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.color-card {
+  display: flex; flex-direction: column; gap: 6px; text-align: center;
+  transition: transform 0.12s ease-out;
+}
+.color-card:active { transform: scale(0.96); }
+.color-card-swatch { width: 100%; aspect-ratio: 1; border-radius: 8px; }
+.color-card-name-en { font-family: "Iowan Old Style", "Georgia", serif; font-size: 13px; line-height: 1.3; }
+.color-card-name-zh { font-size: 10px; font-weight: 300; color: oklch(0.60 0.003 85); line-height: 1.2; }
+
+/* =========================================================================
+   My Colors
+   ========================================================================= */
+.mine-grid { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
+.mine-card {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: oklch(0.94 0.004 85); border-radius: 8px; width: 100%; min-height: 44px;
+  position: relative; transition: background 0.15s ease-out;
+}
+.mine-card:active { background: oklch(0.88 0.004 85); }
+.mine-swatch { width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0; }
+.mine-name { font-family: "Iowan Old Style", "Georgia", serif; font-size: 14px; flex: 1; }
+.mine-date { font-size: 11px; color: oklch(0.60 0.003 85); }
+.mine-remove { font-size: 18px; color: oklch(0.60 0.003 85); padding: 4px; min-width: 36px; min-height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.mine-remove:active { color: oklch(0.50 0.14 25); background: oklch(0.88 0.004 85); }
+.empty-state { padding: 64px 24px; text-align: center; font-size: 14px; color: oklch(0.48 0.003 85); }
+
+/* =========================================================================
+   Harmony Detail
+   ========================================================================= */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px;
+  font-size: 13px; color: oklch(0.48 0.003 85); border-radius: 8px;
+  margin-bottom: 0; min-height: 44px; position: absolute; top: 12px; left: 16px; z-index: 10;
+}
+.btn-back:active { background: oklch(0.94 0.004 85); }
+
+/* Full-bleed color wash hero */
+.harmony-hero { margin: 0 -16px 24px; }
+.harmony-wash {
+  padding: 72px 24px 40px; text-align: center;
+}
+.harmony-name-en {
+  font-size: 28px; margin-bottom: 4px;
+}
+.harmony-name-en.light { color: oklch(0.97 0.005 85); }
+.harmony-name-en.dark { color: oklch(0.15 0.004 85); }
+.harmony-name-zh {
+  font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px; font-weight: 300; margin-bottom: 8px;
+}
+.harmony-name-zh.light { color: oklch(0.90 0.003 85); }
+.harmony-name-zh.dark { color: oklch(0.40 0.003 85); }
+.harmony-hex {
+  font-size: 12px; font-family: monospace; letter-spacing: 0.04em;
+}
+.harmony-hex.light { color: oklch(0.85 0.003 85); }
+.harmony-hex.dark { color: oklch(0.45 0.003 85); }
+
+/* Emotion filters */
+.emotion-filters {
+  display: flex; gap: 8px; padding: 0 0 24px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.emotion-filters::-webkit-scrollbar { display: none; }
+.emotion-btn {
+  flex-shrink: 0; padding: 6px 14px; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.03em; border-radius: 14px; border: 1px solid oklch(0.88 0.004 85);
+  color: oklch(0.48 0.003 85); background: transparent;
+  transition: background 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+}
+.emotion-btn.active {
+  background: oklch(0.20 0.004 85); color: oklch(0.97 0.005 85);
+  border-color: oklch(0.20 0.004 85);
+}
+
+/* Palette groups */
+.palette-group { margin-bottom: 32px; }
+.palette-group-title {
+  font-size: 14px; font-weight: 400; color: oklch(0.48 0.003 85);
+  padding-bottom: 12px; margin-bottom: 16px;
+  border-bottom: 1px solid oklch(0.88 0.004 85);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+.palette-row { margin-bottom: 28px; }
+
+.palette-swatches {
+  display: flex; gap: 10px; margin-bottom: 8px;
+}
+.palette-dot {
+  width: 48px; height: 48px; border-radius: 8px; position: relative;
+  transition: transform 0.12s ease-out;
+}
+.palette-dot:active { transform: scale(0.92); }
+.owned-mark {
+  position: absolute; bottom: -2px; right: -2px;
+  font-size: 10px; color: oklch(0.60 0.12 160); font-weight: 700;
+  background: oklch(0.97 0.005 85); border-radius: 50%; width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.palette-meta {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+}
+.palette-method {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+  color: oklch(0.35 0.004 85);
+}
+.palette-emotion {
+  font-size: 10px; font-weight: 400; padding: 2px 8px; border-radius: 10px;
+  border: 1px solid; letter-spacing: 0.03em;
+}
+.palette-emotion.calm { color: oklch(0.55 0.08 250); border-color: oklch(0.85 0.04 250); }
+.palette-emotion.fresh { color: oklch(0.55 0.10 160); border-color: oklch(0.85 0.05 160); }
+.palette-emotion.elegant { color: oklch(0.40 0.02 300); border-color: oklch(0.85 0.02 300); }
+.palette-emotion.bold { color: oklch(0.55 0.18 25); border-color: oklch(0.88 0.08 25); }
+.palette-emotion.intimate { color: oklch(0.50 0.12 15); border-color: oklch(0.88 0.06 15); }
+.palette-emotion.dramatic { color: oklch(0.20 0.02 300); border-color: oklch(0.70 0.02 300); }
+
+.palette-names {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.palette-color-name {
+  width: 48px; font-size: 10px; line-height: 1.2; text-align: center;
+  font-family: "Iowan Old Style", "Georgia", serif; color: oklch(0.55 0.003 85);
+}
